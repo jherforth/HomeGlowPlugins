@@ -11,7 +11,7 @@
     "manifestVersion": 1,
     "id": "music",
     "name": "Music",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "What's playing on your Home Assistant speakers, with the cover large: play, pause, skip, shuffle, seek and volume, and each speaker's own library to browse and search (with Music Assistant, every service it brings). Group speakers to play in step.",
     "category": "household",
     "author": "HomeGlow",
@@ -41,7 +41,7 @@
        behind, side by side when wide and stacked when tall. Theme roles
        throughout, each with a fallback. */
     :root {
-      color-scheme: light dark;
+      color-scheme: light; /* dark only when HomeGlow says so, see below */
       --acc: var(--accent, #3a7cc4);
       --ink: var(--text, #1e2b3a);
       --ink-2: var(--text-secondary, #5a6b7d);
@@ -52,6 +52,7 @@
       --tile-bg: color-mix(in srgb, var(--ink) 7%, transparent);
       --err: var(--hg-error, #c43d3d);
     }
+    :root[data-theme="dark"] { color-scheme: dark; }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; }
     body {
@@ -224,6 +225,7 @@
   var HG = window.HomeGlow;
   var params = new URLSearchParams(location.search);
   var viewOnlyDisplay = (params.get('hide') || '').split(',').indexOf('operate') !== -1;
+  if (params.get('theme') === 'dark' || params.get('theme') === 'light') document.documentElement.setAttribute('data-theme', params.get('theme'));
   var lang = (params.get('lang') || navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
   var POLL_MS = 2000;
 

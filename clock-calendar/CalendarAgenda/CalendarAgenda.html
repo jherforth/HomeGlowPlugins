@@ -10,7 +10,7 @@
     "manifestVersion": 1,
     "id": "calendar-agenda",
     "name": "Calendar Agenda",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "An agenda list of what is coming up, read from the calendars already connected in HomeGlow. Pick which of them to show, choose how far ahead to look, and it groups events by day with times, locations and each calendar's colour. No ICS URL to paste.",
     "category": "clock-calendar",
     "apiVersion": "v1",
@@ -31,7 +31,11 @@
   </script>
 
   <style>
-    :root { color-scheme: light dark; }
+    /* Follow HomeGlow's theme (?theme=), not the device's dark mode:
+       with "light dark" a dark-mode device paints the iframe canvas dark
+       under a light HomeGlow theme. */
+    :root { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
     * { box-sizing: border-box; }
 
     body {
