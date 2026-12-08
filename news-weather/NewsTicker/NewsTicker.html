@@ -10,7 +10,7 @@
     "manifestVersion": 1,
     "id": "rss-reader",
     "name": "RSS Reader",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Headlines from the feeds you choose, merged newest first. Comes with a list of working feeds - news, technology, science, sport - and takes any RSS or Atom URL you add. Feeds are fetched through HomeGlow's own proxy rather than a third-party service.",
     "category": "news-weather",
     "apiVersion": "v1",
@@ -27,7 +27,10 @@
   </script>
 
   <style>
-    :root { color-scheme: light dark; }
+    /* No color-scheme of our own. The dashboard declares none, and a frame
+       whose scheme differs from the page around it is painted opaque: with
+       "light dark", an OS in dark mode got a black tile on a light theme,
+       with the theme's dark text on it. The theme's tokens carry the colors. */
     * { box-sizing: border-box; }
 
     body {

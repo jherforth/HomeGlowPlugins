@@ -11,7 +11,7 @@
     "manifestVersion": 1,
     "id": "music",
     "name": "Music",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "What's playing on your Home Assistant speakers, with the cover large: play, pause, skip, shuffle, seek and volume, and each speaker's own library to browse and search (with Music Assistant, every service it brings). Group speakers to play in step.",
     "category": "household",
     "author": "HomeGlow",
@@ -39,9 +39,10 @@
     /* The whole widget is the player (after the music player of
        HomeGlow #264, by Jason Stantler): the cover large, its colors blurred
        behind, side by side when wide and stacked when tall. Theme roles
-       throughout, each with a fallback. */
+       throughout, each with a fallback. No color-scheme: a frame whose
+       scheme differs from the page around it is painted opaque, so an OS in
+       dark mode got a black tile on a light theme. */
     :root {
-      color-scheme: light dark;
       --acc: var(--accent, #3a7cc4);
       --ink: var(--text, #1e2b3a);
       --ink-2: var(--text-secondary, #5a6b7d);

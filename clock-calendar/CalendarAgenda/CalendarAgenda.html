@@ -10,7 +10,7 @@
     "manifestVersion": 1,
     "id": "calendar-agenda",
     "name": "Calendar Agenda",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "An agenda list of what is coming up, read from the calendars already connected in HomeGlow. Pick which of them to show, choose how far ahead to look, and it groups events by day with times, locations and each calendar's colour. No ICS URL to paste.",
     "category": "clock-calendar",
     "apiVersion": "v1",
@@ -31,7 +31,10 @@
   </script>
 
   <style>
-    :root { color-scheme: light dark; }
+    /* No color-scheme of our own. The dashboard declares none, and a frame
+       whose scheme differs from the page around it is painted opaque: with
+       "light dark", an OS in dark mode got a black tile on a light theme,
+       with the theme's dark text on it. The theme's tokens carry the colors. */
     * { box-sizing: border-box; }
 
     body {
